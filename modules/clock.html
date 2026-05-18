@@ -1,0 +1,17 @@
+<div id="clock" class="tab-pane">
+    <div class="flex-row form-group">
+        <div><label>小时 (0-23)</label><input type="number" id="hourInput" value="3" min="0" max="23" oninput="calcClock()"></div>
+        <div><label>分钟 (0-59)</label><input type="number" id="minuteInput" value="0" min="0" max="59" oninput="calcClock()"></div>
+    </div>
+    <div class="canvas-container">
+        <canvas id="clockCanvas" width="220" height="220"></canvas>
+    </div>
+    <div class="result-box">
+        <label>夹角计算结果</label>
+        <div class="result-value" id="clockResult">90.0°</div>
+        <div class="flex-row" style="font-size: 13px; color: var(--win-text-muted); margin-top:5px;">
+            <div id="hourAngleRes">时针角度: 90.0°</div>
+            <div id="minuteAngleRes">分针角度: 0.0°</div>
+        </div>
+    </div>
+</div>

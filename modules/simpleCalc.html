@@ -1,0 +1,28 @@
+<div id="simpleCalc" class="tab-pane active">
+    <input type="text" class="calc-screen" id="calcScreen" readonly placeholder="0" style="font-size: 60px;">
+    <div class="calculator-grid">
+        <button class="btn-op" onclick="clearCalc()">C</button>
+        <button class="btn-op" onclick="calcSquare()">x²</button>
+        <button class="btn-op" onclick="calcSqrt()">√</button>
+        <button class="btn-op" onclick="appendCalc('/')">÷</button>
+
+        <button onclick="appendCalc('7')">7</button>
+        <button onclick="appendCalc('8')">8</button>
+        <button onclick="appendCalc('9')">9</button>
+        <button class="btn-op" onclick="appendCalc('*')">×</button>
+
+        <button onclick="appendCalc('4')">4</button>
+        <button onclick="appendCalc('5')">5</button>
+        <button onclick="appendCalc('6')">6</button>
+        <button class="btn-op" onclick="appendCalc('-')">-</button>
+
+        <button onclick="appendCalc('1')">1</button>
+        <button onclick="appendCalc('2')">2</button>
+        <button onclick="appendCalc('3')">3</button>
+        <button class="btn-op" onclick="appendCalc('+')">+</button>
+
+        <button onclick="appendCalc('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendCalc('.')">.</button>
+        <button class="btn-eq" onclick="calculateCalc()">=</button>
+    </div>
+</div>

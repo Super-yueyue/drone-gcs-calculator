@@ -1,0 +1,32 @@
+<div id="wind" class="tab-pane">
+    <div class="form-group">
+        <label>风向角度 (0-360°)</label>
+        <input type="number" id="windDir" placeholder="输入风向角度..." oninput="calcHeading()">
+    </div>
+    <label>快速选择风向 (顺时针)</label>
+    <div class="grid-buttons" id="windBtns">
+        <button onclick="setWind(0, this)">北 0°</button>
+        <button onclick="setWind(45, this)">东北 45°</button>
+        <button onclick="setWind(90, this)">东 90°</button>
+        <button onclick="setWind(135, this)">东南 135°</button>
+        <button onclick="setWind(180, this)">南 180°</button>
+        <button onclick="setWind(225, this)">西南 225°</button>
+        <button onclick="setWind(270, this)">西 270°</button>
+        <button onclick="setWind(315, this)">西北 315°</button>
+    </div>
+    <label>偏流修正角 <span id="driftLabelText" style="color:var(--win-blue); margin-left:10px;">当前修正: +0°</span></label>
+    <div class="grid-buttons" id="driftBtns">
+        <button class="selected" onclick="setDrift(0, this)">逆风 (+0°)</button>
+        <button onclick="setDrift(180, this)">顺风 (+180°)</button>
+        <button onclick="setDrift(-90, this)">右侧风 (-90°)</button>
+        <button onclick="setDrift(+90, this)">左侧风 (+90°)</button>
+        <button onclick="setDrift(-45, this)">右前侧风 (-45°)</button>
+        <button onclick="setDrift(+45, this)">左前侧风 (+45°)</button>
+        <button onclick="setDrift(-135, this)">右后侧风 (-135°)</button>
+        <button onclick="setDrift(+135, this)">左后侧风 (+135°)</button>
+    </div>
+    <div class="result-box">
+        <label>计算航向</label>
+        <div class="result-value" id="headingResult">--°</div>
+    </div>
+</div>

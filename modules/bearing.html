@@ -1,0 +1,19 @@
+<div id="bearing" class="tab-pane">
+    <div class="form-group">
+        <label>智能航向解析 (实时)</label>
+        <input type="text" id="bearingText" placeholder="例如: 45, 西南, nw20, 东偏南30" oninput="calcBearing()">
+        <div class="help-text">
+            <b>支持格式说明：</b><br>
+            • 纯方位：ne, sw, 东北, 西南<br>
+            • 偏角：nw20 (西北偏左20° = 295°)<br>
+            • 偏移：东偏南30 (东90向南加30° = 120°)<br>
+            • 数字：直接输入纯度数
+        </div>
+    </div>
+    <div class="result-box">
+        <label>A 到 B 航向</label>
+        <div class="result-value" id="bearingAtoB" style="color: var(--win-blue);">--°</div>
+        <label style="margin-top:10px;">B 到 A 反向</label>
+        <div class="result-value" id="bearingBtoA" style="font-size:24px;">--°</div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+:root {
+    --win-bg: #F3F3F3;
+    --win-panel: #E6E6E6;
+    --win-blue: #0078D7;
+    --win-blue-hover: #0063B1;
+    --win-text: #000000;
+    --win-text-muted: #555555;
+    --win-btn-bg: #FFFFFF;
+    --win-btn-hover: #E5E5E5;
+    --win-btn-active: #CCCCCC;
+    --win-input-bg: #FFFFFF;
+    --win-input-border: #8A8A8A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--win-bg); color: var(--win-text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+/* 顶部栏 */
+.header { height: 44px; display: flex; align-items: center; padding: 0 5px; background: var(--win-bg); z-index: 100; flex-shrink: 0; }
+.hamburger { width: 36px; height: 36px; border: none; background: transparent; font-size: 18px; cursor: pointer; border-radius: 4px; display: flex; justify-content: center; align-items: center; }
+.hamburger:active { background: var(--win-btn-active); }
+.page-title { margin-left: 8px; font-size: 16px; font-weight: 600; }
+
+/* 侧边栏 */
+.sidebar-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); z-index: 998; }
+.sidebar-overlay.open { display: block; }
+.sidebar { position: fixed; top: 0; left: -250px; width: 250px; height: 100%; background: var(--win-panel); transition: left 0.2s; z-index: 999; box-shadow: 2px 0 8px rgba(0,0,0,0.15); padding-top: 50px; overflow-y: auto; }
+.sidebar.open { left: 0; }
+.nav-btn { display: flex; align-items: center; width: 90%; margin: 2px auto; padding: 12px 15px; border: none; background: transparent; border-radius: 4px; text-align: left; font-size: 14px; cursor: pointer; }
+.nav-btn:active { background: var(--win-btn-active); }
+.nav-btn.active { background: var(--win-btn-hover); font-weight: bold; position: relative; }
+.nav-btn.active::before { content: ''; position: absolute; left: 0; top: 25%; height: 50%; width: 3px; background: var(--win-blue); border-radius: 2px; }
+.nav-icon { margin-right: 12px; font-size: 15px; width: 20px; text-align: center; }
+
+/* 主内容 */
+.content { flex-grow: 1; padding: 8px 12px; overflow-y: auto; background: var(--win-bg); -webkit-overflow-scrolling: touch; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 表单 */
+label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+input[type="number"], input[type="text"] { width: 100%; padding: 10px; border: 1px solid var(--win-input-border); border-bottom: 2px solid var(--win-input-border); border-radius: 2px; font-size: 16px; background: var(--win-input-bg); }
+input[type="number"]:focus, input[type="text"]:focus { outline: none; border-bottom: 2px solid var(--win-blue); background: #FFF; }
+input { user-select: text; }
+.form-group { margin-bottom: 15px; }
+
+/* 按钮网格 */
+.grid-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 15px; }
+.grid-buttons button { padding: 12px 0; border: none; background: var(--win-btn-bg); cursor: pointer; font-size: 13px; border-radius: 2px; }
+.grid-buttons button:active { background: var(--win-btn-active); }
+.grid-buttons button.selected { background: var(--win-blue); color: white; }
+
+.btn-primary { width: 100%; padding: 12px; background: var(--win-blue); color: white; border: none; border-radius: 2px; font-size: 15px; cursor: pointer; margin-top: 10px; font-weight: 600; }
+.btn-primary:active { background: var(--win-blue-hover); }
+
+.result-box { margin-top: 12px; padding: 12px; background: transparent; }
+.result-value { font-size: 36px; font-weight: 600; margin: 5px 0; }
+
+/* 计算器 */
+.calc-screen { width: 100%; height: 70px; font-size: 40px; font-weight: 600; text-align: right; padding: 10px; margin-bottom: 4px; border: none !important; background: transparent !important; color: var(--win-text); }
+.calculator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.calculator-grid button { border: none; font-size: 18px; background: var(--win-btn-bg); cursor: pointer; border-radius: 2px; padding: 14px 0; }
+.calculator-grid button:active { background: var(--win-btn-active); }
+.calculator-grid button.btn-op { background: #F3F3F3; }
+.calculator-grid button.btn-eq { background: var(--win-blue); color: #fff; }
+
+/* 其他 */
+.flex-row { display: flex; gap: 12px; }
+.flex-row > div { flex: 1; }
+.help-text { font-size: 12px; color: var(--win-text-muted); margin-top: 8px; line-height: 1.5; }
+.canvas-container { display: flex; flex-direction: column; align-items: center; margin: 10px 0; }
+canvas { max-width: 100%; height: auto; }
+
+/* 计算器上的输入框 */
+input.calculated { background: #E3F2FD; color: var(--win-blue); font-weight: bold; border-color: #90CAF9; }
+input.user-entered { background: #fff; font-weight: bold; }

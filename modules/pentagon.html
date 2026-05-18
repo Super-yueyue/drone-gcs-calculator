@@ -1,0 +1,86 @@
+<div id="pentagon" class="tab-pane">
+    <div style="margin-bottom: 15px; display: flex; justify-content: flex-end;">
+        <button onclick="clearPentagon()" style="padding: 4px 12px; background: #f3f2f1; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 13px;">清空数据</button>
+    </div>
+    
+    <div style="color: var(--win-text-muted); font-size: 13px; margin-bottom: 10px;">
+        💡 边12与虚线35等长。输入任意已知数据（至少3个条件），点击推算补全图形。
+    </div>
+   
+    <div style="position: relative; width: 100%; height: 300px; background: #f9f9f9; border: 1px dashed #ccc; border-radius: 4px; margin-bottom: 20px;">
+        <svg width="100%" height="100%">
+            <defs>
+                <marker id="pen-arrow-head" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#0078D7" />
+                </marker>
+            </defs>
+            <polygon points="55,40 305,40 165,150 305,260 55,260" fill="#e1f0fa" stroke="#0078D7" stroke-width="2"/>
+            <line x1="305" y1="40" x2="305" y2="260" stroke="#aaa" stroke-dasharray="5,5" stroke-width="1.5"/>
+            
+            <!-- 航向箭头和文本组 -->
+            <g id="pen-heading-markers"></g>
+
+            <path d="M 280,40 A 25,25 0 0,0 285.3,55.4" fill="none" stroke="#ff8c00" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 285.3,244.6 A 25,25 0 0,0 280,260" fill="none" stroke="#ff8c00" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 179,139 A 18,18 0 0,1 179,161" fill="none" stroke="#ff8c00" stroke-width="2.5" stroke-linecap="round"/>
+
+            <polyline points="55,55 70,55 70,40" fill="none" stroke="#0078D7" stroke-width="1.5"/>
+            <polyline points="55,245 70,245 70,260" fill="none" stroke="#0078D7" stroke-width="1.5"/>
+            
+            <text x="35" y="275" font-size="14" font-weight="bold" fill="#D83B01">1</text>
+            <text x="35" y="35" font-size="14" font-weight="bold" fill="#D83B01">2</text>
+            <text x="310" y="35" font-size="14" font-weight="bold" fill="#D83B01">3</text>
+            <text x="145" y="155" font-size="14" font-weight="bold" fill="#D83B01">4</text>
+            <text x="310" y="275" font-size="14" font-weight="bold" fill="#D83B01">5</text>
+        </svg>
+
+        <input type="number" id="pen-12" placeholder="边12" style="position: absolute; top: 138px; left: -5px; width: 55px; text-align: center; padding: 4px 2px; border: 1px solid #0078D7;">
+        <input type="number" id="pen-23" placeholder="边23" style="position: absolute; top: 10px; left: 150px; width: 55px; text-align: center; padding: 4px 2px; border: 1px solid #0078D7;">
+        <input type="number" id="pen-15" placeholder="边15" style="position: absolute; top: 265px; left: 150px; width: 55px; text-align: center; padding: 4px 2px; border: 1px solid #0078D7;">
+        <input type="number" id="pen-34" placeholder="边34" style="position: absolute; top: 70px; left: 215px; width: 55px; text-align: center; padding: 4px 2px; border: 1px solid #0078D7;">
+        <input type="number" id="pen-45" placeholder="边45" style="position: absolute; top: 200px; left: 215px; width: 55px; text-align: center; padding: 4px 2px; border: 1px solid #0078D7;">
+        
+        <div style="position: absolute; top: 130px; left: 185px; display: flex; align-items: center;">
+            <span style="font-weight: bold; margin-right: 3px; font-size: 13px; color:#555;">∠</span>
+            <input type="number" id="pen-a4" placeholder="角4" oninput="limitAngle(this)" style="width: 50px; text-align: center; padding: 4px 2px; border: 1px solid #ff8c00;">°
+        </div>
+        <div style="position: absolute; top: 30px; left: 310px; display: flex; align-items: center;">
+            <span style="font-weight: bold; margin-right: 3px; font-size: 13px; color:#555;">∠</span>
+            <input type="number" id="pen-a3" placeholder="角3" oninput="limitAngle(this)" style="width: 50px; text-align: center; padding: 4px 2px; border: 1px solid #ff8c00;">°
+        </div>
+        <div style="position: absolute; top: 225px; left: 310px; display: flex; align-items: center;">
+            <span style="font-weight: bold; margin-right: 3px; font-size: 13px; color:#555;">∠</span>
+            <input type="number" id="pen-a5" placeholder="角5" oninput="limitAngle(this)" style="width: 50px; text-align: center; padding: 4px 2px; border: 1px solid #ff8c00;">°
+        </div>
+    </div>
+
+    <!-- 功能按钮区域 -->
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button onclick="calculatePentagon()" class="btn-primary" style="width: auto; padding: 6px 30px; margin: 0;">执行推算</button>
+
+        <!-- 航向计算功能模块 (初始隐藏) -->
+        <div id="pen-heading-module" style="display: none; align-items: center; gap: 8px; background: #f3f2f1; padding: 6px 12px; border-radius: 4px; border: 1px solid #e1e1e1;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <label style="font-size: 12px; cursor: pointer; margin: 0;"><input type="radio" name="pen-heading-mode" value="cw" checked> 顺时针</label>
+                <label style="font-size: 12px; cursor: pointer; margin: 0;"><input type="radio" name="pen-heading-mode" value="ccw"> 逆时针</label>
+            </div>
+            <div style="width: 1px; height: 16px; background: #ccc; margin: 0 4px;"></div>
+            <div style="display: flex; align-items: center; gap: 3px;">
+                <span style="font-size: 12px;">从</span>
+                <select id="pen-heading-from" style="padding: 1px 2px; border-radius: 2px; font-size: 12px; border: 1px solid #ccc;">
+                    <option value="1"selected>点1</option><option value="2">点2</option><option value="3">点3</option><option value="4">点4</option><option value="5" >点5</option>
+                </select>
+                <span style="font-size: 12px;">到</span>
+                <select id="pen-heading-to" style="padding: 1px 2px; border-radius: 2px; font-size: 12px; border: 1px solid #ccc;">
+                    <option value="1" >点1</option><option value="2" selected>点2</option><option value="3">点3</option><option value="4">点4</option><option value="5" >点5</option>
+                </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2px;">
+                <input type="number" id="pen-heading-input" placeholder="航向" step="0.01" style="width: 55px; padding: 2px 4px; font-size: 12px; border: 1px solid #ff8c00; border-radius: 2px;">
+                <span style="font-size: 12px;">°</span>
+            </div>
+            <button onclick="calculatePenHeading()" class="btn-primary" style="padding: 3px 12px; font-size: 12px; width: auto; margin: 0; background: #0078D7;">计算航向</button>
+        </div>
+    </div>
+    <div id="pen-result" style="margin-top: 15px; font-weight: bold; color: var(--win-blue); font-size: 15px;">等待输入条件...</div>
+</div>

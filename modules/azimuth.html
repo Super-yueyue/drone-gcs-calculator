@@ -1,0 +1,51 @@
+<div id="azimuth" class="tab-pane">
+    <div class="result-box" style="background: #fff; border: 1px solid #ddd; border-radius: 4px;">
+        <div style="margin-bottom: 15px;">
+            <label style="cursor: pointer; margin-right: 15px; display: inline-block;">
+                <input type="radio" name="calc-mode" value="single" checked onchange="toggleAzimuthMode()"> 单夹角 (双解)
+            </label>
+            <label style="cursor: pointer; display: inline-block;">
+                <input type="radio" name="calc-mode" value="double" onchange="toggleAzimuthMode()"> 双夹角 (定位)
+            </label>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 5px;">
+            <span style="font-weight: 600; flex-shrink: 0;">∠</span>
+            <input type="text" id="angle-name-1" placeholder="H12" maxlength="3" style="width: 48px; padding: 4px; text-align: center; flex-shrink: 0;" oninput="updateAzimuthUI()">
+            <span style="font-weight: 600; flex-shrink: 0;">=</span>
+            <input type="number" id="angle-val-1" placeholder="角度" style="width: 65px; padding: 4px; font-size: 14px; flex-shrink: 1;">
+            <span style="font-weight: 600; flex-shrink: 0;">°</span>
+            <span id="dir-label-1" style="margin-left: 5px; font-size: 13px; white-space: nowrap; flex-shrink: 0;">已知方向:</span>
+            <input type="number" id="dir-val-1" placeholder="0-360" style="width: 65px; padding: 4px; font-size: 14px; flex-shrink: 1;">
+            <span style="font-weight: 600; flex-shrink: 0;">°</span>
+        </div>
+
+        <div id="row-2" style="display: none; align-items: center; margin-bottom: 10px; gap: 5px;">
+            <span style="font-weight: 600; flex-shrink: 0;">∠</span>
+            <input type="text" id="angle-name-2" placeholder="H43" maxlength="3" style="width: 48px; padding: 4px; text-align: center; flex-shrink: 0;" oninput="updateAzimuthUI()">
+            <span style="font-weight: 600; flex-shrink: 0;">=</span>
+            <input type="number" id="angle-val-2" placeholder="角度" style="width: 65px; padding: 4px; font-size: 14px; flex-shrink: 1;">
+            <span style="font-weight: 600; flex-shrink: 0;">°</span>
+            <span id="dir-label-2" style="margin-left: 5px; font-size: 13px; white-space: nowrap; flex-shrink: 0;">已知方向:</span>
+            <input type="number" id="dir-val-2" placeholder="0-360" style="width: 65px; padding: 4px; font-size: 14px; flex-shrink: 1;">
+            <span style="font-weight: 600; flex-shrink: 0;">°</span>
+        </div>
+
+        <div id="row-baseline" style="display: none; background: #F3F9FF; padding: 10px; border-radius: 4px; border: 1px dashed #90CAF9; margin: 10px 0;">
+            <div style="font-size: 12px; font-weight: bold; color: #0078D7; margin-bottom: 8px;">📍 检测到不同观测点，请输入基准线信息：</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span id="label-baseline-dir" style="font-size: 13px;">1->4航向:</span>
+                <input type="number" id="base-dir" placeholder="度" style="width: 65px; padding: 4px;">°
+                <span style="font-size: 13px; margin-left: 10px;">距离:</span>
+                <input type="number" id="base-dist" placeholder="米" style="width: 80px; padding: 4px;">m
+            </div>
+        </div>
+
+        <button onclick="calculateAzimuth()" class="btn-primary" style="width: auto; padding: 6px 20px; margin-top: 15px;">执行推算</button>
+        
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
+            <label>推算结果 <span id="azimuth-hint" style="color: #D83B01; font-weight: normal; margin-left: 5px;">(请根据内外侧自行判断)</span></label>
+            <div id="azimuth-result" style="font-size: 15px; font-weight: bold; color: var(--win-blue); margin-top: 5px; line-height: 1.6; white-space: pre-wrap; user-select: text; cursor: text;">等待计算...</div>
+        </div>
+    </div>
+</div>

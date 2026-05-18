@@ -1,0 +1,85 @@
+<div id="butterfly" class="tab-pane">
+    <div style="margin-bottom: 15px; display: flex; justify-content: flex-end;">
+        <button onclick="clearButterfly()" style="padding: 4px 12px; background: #f3f2f1; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 13px;">清空数据</button>
+    </div>
+    
+    <div style="color: var(--win-text-muted); font-size: 13px; margin-bottom: 10px;">
+        💡 边41平行于23。虚线13为水平总宽度。支持：左高+全宽、全斜边+角度等多种组合推算。<span style="color: #D83B01; font-weight: bold;">暂不支持异形蝴蝶型</span>
+    </div>
+
+    <div style="position: relative; width: 100%; height: 320px; background: #f9f9f9; border: 1px dashed #ccc; border-radius: 4px; margin-bottom: 20px;">
+        <svg width="100%" height="100%">
+            <defs>
+                <marker id="bf-arrow-head" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#0078D7" />
+                </marker>
+            </defs>
+            <polygon points="15,60 155,160 15,260" fill="#e1f0fa" stroke="#0078D7" stroke-width="2"/>
+            <polygon points="295,60 155,160 295,260" fill="#e1f0fa" stroke="#0078D7" stroke-width="2"/>
+            
+            <line x1="15" y1="60" x2="295" y2="60" stroke="#aaa" stroke-dasharray="4,4" />
+            <line x1="15" y1="260" x2="295" y2="260" stroke="#aaa" stroke-dasharray="4,4" />
+            
+            <path d="M 15,85 A 25,25 0 0,0 30,72" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
+            <path d="M 30,248 A 25,25 0 0,0 15,235" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
+            <path d="M 280,72 A 25,25 0 0,0 295,85" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
+            <path d="M 295,235 A 25,25 0 0,0 280,248" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
+            <path d="M 140,150 A 20,20 0 0,0 140,170" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
+            
+            <!-- 航向箭头和文本组 -->
+            <g id="bf-heading-markers"></g>
+
+            <text x="0" y="275" font-size="14" font-weight="bold" fill="#D83B01">1</text>
+            <text x="300" y="55" font-size="14" font-weight="bold" fill="#D83B01">2</text>
+            <text x="300" y="275" font-size="14" font-weight="bold" fill="#D83B01">3</text>
+            <text x="0" y="55" font-size="14" font-weight="bold" fill="#D83B01">4</text>
+        </svg>
+        
+        <input type="number" id="bf-s41" placeholder="边41" style="position: absolute; height: 25px; top: 145px; left: -12px; width: 55px; text-align: center; border: 1px solid #0078D7;">
+        <input type="number" id="bf-s23" placeholder="边23" style="position: absolute; height: 25px; top: 145px; left: 268px; width: 55px; text-align: center; border: 1px solid #0078D7;">
+        
+        <input type="number" id="bf-s12" placeholder="边12" style="position: absolute; height: 25px; top: 90px; left: 205px; width: 60px; text-align: center; border: 1px solid #0078D7; z-index: 5;">
+        <input type="number" id="bf-s43" placeholder="边43" style="position: absolute; height: 25px; top: 90px; left: 45px; width: 60px; text-align: center; border: 1px solid #0078D7; z-index: 5;">
+        
+        <div style="position: absolute; top: 248px; left: 120px; display: flex; align-items: center;">
+            <input type="number" id="bf-s13" placeholder="边13全宽" style="width: 70px; height: 25px; text-align: center; border: 1px solid #7A7A7A; background: #fff;">
+        </div>
+        
+        <div style="position: absolute; top: 55px; left: 41px; display: flex; align-items: center;"><span style="color:#555;font-weight:bold;">∠</span><input type="number" id="bf-a4" oninput="limitAngle(this)" placeholder="角4" style="width: 45px; height: 25px; text-align: center; border: 1px solid #ff8c00;"></div>
+        <div style="position: absolute; top: 223px; left: 41px; display: flex; align-items: center;"><span style="color:#555;font-weight:bold;">∠</span><input type="number" id="bf-a1" oninput="limitAngle(this)" placeholder="角1" style="width: 45px; height: 25px; text-align: center; border: 1px solid #ff8c00;"></div>
+        <div style="position: absolute; top: 55px; left: 300px; display: flex; align-items: center;"><span style="color:#555;font-weight:bold;">∠</span><input type="number" id="bf-a2" oninput="limitAngle(this)" placeholder="角2" style="width: 45px; height: 25px; text-align: center; border: 1px solid #ff8c00;"></div>
+        <div style="position: absolute; top: 220px; left: 300px; display: flex; align-items: center;"><span style="color:#555;font-weight:bold;">∠</span><input type="number" id="bf-a3" oninput="limitAngle(this)" placeholder="角3" style="width: 45px; height: 25px; text-align: center; border: 1px solid #ff8c00;"></div>
+        
+        <div style="position: absolute; top: 135px; left: 145px; display: flex; align-items: center;"><span style="color:#555;font-weight:bold;">∠</span><input type="number" id="bf-ao" oninput="limitAngle(this)" placeholder="中O" style="width: 45px; height: 25px; text-align: center; border: 1px solid #ff8c00;"></div>
+    </div>
+
+    <!-- 功能按钮区域 -->
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button onclick="calculateButterfly()" class="btn-primary" style="width: auto; padding: 6px 30px; margin: 0;">执行推算</button>
+
+        <!-- 航向计算功能模块 (初始隐藏) -->
+        <div id="bf-heading-module" style="display: none; align-items: center; gap: 8px; background: #f3f2f1; padding: 6px 12px; border-radius: 4px; border: 1px solid #e1e1e1;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <label style="font-size: 12px; cursor: pointer; margin: 0;"><input type="radio" name="bf-heading-mode" value="cw" checked> 顺时针</label>
+                <label style="font-size: 12px; cursor: pointer; margin: 0;"><input type="radio" name="bf-heading-mode" value="ccw"> 逆时针</label>
+            </div>
+            <div style="width: 1px; height: 16px; background: #ccc; margin: 0 4px;"></div>
+            <div style="display: flex; align-items: center; gap: 3px;">
+                <span style="font-size: 12px;">从</span>
+                <select id="bf-heading-from" style="padding: 1px 2px; border-radius: 2px; font-size: 12px; border: 1px solid #ccc;">
+                    <option value="1" selected>点1</option><option value="2">点2</option><option value="3">点3</option><option value="4">点4</option>
+                </select>
+                <span style="font-size: 12px;">到</span>
+                <select id="bf-heading-to" style="padding: 1px 2px; border-radius: 2px; font-size: 12px; border: 1px solid #ccc;">
+                    <option value="1" >点1</option><option value="2" selected>点2</option><option value="3">点3</option><option value="4">点4</option>
+                </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2px;">
+                <input type="number" id="bf-heading-input" placeholder="航向" step="0.01" style="width: 55px; padding: 2px 4px; font-size: 12px; border: 1px solid #ff8c00; border-radius: 2px;">
+                <span style="font-size: 12px;">°</span>
+            </div>
+            <button onclick="calculateBfHeading()" class="btn-primary" style="padding: 3px 12px; font-size: 12px; width: auto; margin: 0; background: #0078D7;">计算航向</button>
+        </div>
+    </div>
+    <div id="bf-result" style="margin-top: 15px; font-weight: bold; color: var(--win-blue); font-size: 15px;">等待输入条件...</div>
+</div>

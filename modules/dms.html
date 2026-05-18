@@ -1,0 +1,41 @@
+<div id="dms" class="tab-pane">
+    <div class="result-box" style="background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 15px 10px;">
+        <div style="margin-bottom: 15px; color: var(--win-text-muted); font-size: 12px; line-height: 1.5;">
+            💡 提示：输入度分秒数值，系统将实时计算十进制结果。(纬度限±90°，经度限±180°) 计算公式:(度 + 分/60 + 秒/3600)
+        </div>
+        
+        <label style="font-size: 12px;">经度 (Longitude)</label>
+        <div style="display: flex; align-items: center; margin-bottom: 15px; gap: 3px;">
+            <input type="number" id="lon-d" placeholder="度" style="width: 48px; padding: 4px 2px; text-align: center; flex-shrink: 0; font-size: 13px;" oninput="calcDMS()">
+            <span style="font-weight: 600; flex-shrink: 0;">°</span>
+            <input type="number" id="lon-m" placeholder="分" style="width: 40px; padding: 4px 2px; text-align: center; flex-shrink: 0; font-size: 13px;" oninput="calcDMS()">
+            <span style="font-weight: 600; flex-shrink: 0;">′</span>
+            <input type="number" id="lon-s" placeholder="秒" style="width: 46px; padding: 4px 2px; text-align: center; flex-shrink: 0; font-size: 13px;" oninput="calcDMS()">
+            <span style="font-weight: 600; flex-shrink: 0;">″</span>
+            
+            <span style="margin: 0 2px; font-weight: 600; flex-shrink: 0;">=</span>
+            
+            <input type="text" id="lon-result" readonly style="flex: 1; width: 0; min-width: 65px; padding: 4px 5px; font-weight: bold; color: var(--win-blue); background: #f9f9f9; border: 1px solid #ccc; cursor: text; font-size: 12px;">
+            <button onclick="copyText('lon-result', this)" class="btn-primary" style="width: auto; margin-top: 0; margin-left: 2px; padding: 4px 8px; font-size: 12px; flex-shrink: 0; transition: 0.2s;">复制</button>
+        </div>
+
+        <label style="font-size: 12px;">纬度 (Latitude)</label>
+        <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 3px;">
+            <input type="number" id="lat-d" placeholder="度" style="width: 48px; padding: 4px 2px; text-align: center; flex-shrink: 0; font-size: 13px;" oninput="calcDMS()">
+            <span style="font-weight: 600; flex-shrink: 0;">°</span>
+            <input type="number" id="lat-m" placeholder="分" style="width: 40px; padding: 4px 2px; text-align: center; flex-shrink: 0; font-size: 13px;" oninput="calcDMS()">
+            <span style="font-weight: 600; flex-shrink: 0;">′</span>
+            <input type="number" id="lat-s" placeholder="秒" style="width: 46px; padding: 4px 2px; text-align: center; flex-shrink: 0; font-size: 13px;" oninput="calcDMS()">
+            <span style="font-weight: 600; flex-shrink: 0;">″</span>
+            
+            <span style="margin: 0 2px; font-weight: 600; flex-shrink: 0;">=</span>
+            
+            <input type="text" id="lat-result" readonly style="flex: 1; width: 0; min-width: 65px; padding: 4px 5px; font-weight: bold; color: var(--win-blue); background: #f9f9f9; border: 1px solid #ccc; cursor: text; font-size: 12px;">
+            <button onclick="copyText('lat-result', this)" class="btn-primary" style="width: auto; margin-top: 0; margin-left: 2px; padding: 4px 8px; font-size: 12px; flex-shrink: 0; transition: 0.2s;">复制</button>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc; display: flex; align-items: center; justify-content: flex-end;">
+            <button onclick="copyBoth(this)" class="btn-primary" style="width: auto; padding: 6px 15px; margin-top: 0; background-color: #107C10; font-size: 13px; transition: 0.2s;">一键复制 (经度, 纬度)</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,87 @@
+<div id="trapezoid" class="tab-pane">
+    <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <label style="cursor: pointer; margin-right: 15px; font-size: 13px;"><input type="radio" name="trap-shape" value="1" checked onchange="toggleTrapShape()"> 形态1：下底较长</label>
+            <label style="cursor: pointer; font-size: 13px;"><input type="radio" name="trap-shape" value="2" onchange="toggleTrapShape()"> 形态2：上底较长</label>
+        </div>
+        <button onclick="clearTrap()" style="padding: 4px 10px; background: #f3f2f1; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 13px;">清空数据</button>
+    </div>
+    
+    <div style="color: var(--win-text-muted); font-size: 13px; margin-bottom: 15px;">
+        💡 输入已知条件（至少1个长度），点击计算自动补全数据并激活航线计算。
+    </div>
+
+    <div id="trap-canvas" style="position: relative; width: 100%; height: 260px; background: #f9f9f9; border: 1px dashed #ccc; border-radius: 4px; margin-bottom: 20px;">
+        <svg width="100%" height="100%">
+            <defs>
+                <marker id="trap-arrow-head" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#0078D7" />
+                </marker>
+            </defs>
+            <polygon id="svg-trap-1" points="60,50 160,50 260,200 60,200" fill="#e1f0fa" stroke="#0078D7" stroke-width="2"/>
+            <polygon id="svg-trap-2" points="60,50 260,50 160,200 60,200" fill="#e1f0fa" stroke="#0078D7" stroke-width="2" style="display: none;"/>
+            
+            <!-- 航向箭头和文本组 -->
+            <g id="trap-heading-markers"></g>
+
+            <polyline points="60,65 75,65 75,50" fill="none" stroke="#0078D7" stroke-width="1.5"/>
+            <polyline points="60,185 75,185 75,200" fill="none" stroke="#0078D7" stroke-width="1.5"/>
+            
+            <text id="trap-label-1-1" x="45" y="45" font-size="14" font-weight="bold" fill="#D83B01">1</text>
+            <text id="trap-label-1-2" x="165" y="45" font-size="14" font-weight="bold" fill="#D83B01">2</text>
+            <text id="trap-label-1-3" x="265" y="205" font-size="14" font-weight="bold" fill="#D83B01">3</text>
+            <text id="trap-label-1-4" x="45" y="205" font-size="14" font-weight="bold" fill="#D83B01">4</text>
+            
+            <text id="trap-label-2-1" x="45" y="45" font-size="14" font-weight="bold" fill="#D83B01" style="display: none;">1</text>
+            <text id="trap-label-2-2" x="265" y="45" font-size="14" font-weight="bold" fill="#D83B01" style="display: none;">2</text>
+            <text id="trap-label-2-3" x="165" y="205" font-size="14" font-weight="bold" fill="#D83B01" style="display: none;">3</text>
+            <text id="trap-label-2-4" x="45" y="205" font-size="14" font-weight="bold" fill="#D83B01" style="display: none;">4</text>
+        </svg>
+
+        <input type="number" id="trap-top" placeholder="上底" style="position: absolute; top: 18px; left: 80px; width: 75px; text-align: center; padding: 4px; border: 1px solid #0078D7;">
+        <input type="number" id="trap-bottom" placeholder="下底" style="position: absolute; top: 210px; left: 130px; width: 75px; text-align: center; padding: 4px; border: 1px solid #0078D7;">
+        <input type="number" id="trap-left" placeholder="高" style="position: absolute; top: 110px; left: -5px; width: 60px; text-align: center; padding: 4px; border: 1px solid #0078D7;">
+        <input type="number" id="trap-right" placeholder="斜腰" style="position: absolute; top: 110px; left: 220px; width: 75px; text-align: center; padding: 4px; border: 1px solid #0078D7;">
+        
+        <div id="box-top-angle" style="position: absolute; top: 20px; left: 180px; display: flex; align-items: center;">
+            <span style="font-weight: bold; margin-right: 3px; font-size: 13px; color:#555;">∠</span>
+            <input type="number" id="trap-angle-top" oninput="limitAngle(this)" placeholder="角度" style="width: 65px; text-align: center; padding: 4px; border: 1px solid #ff8c00;">°
+        </div>
+        
+        <div id="box-bottom-angle" style="position: absolute; top: 170px; left: 275px; display: flex; align-items: center;">
+            <span style="font-weight: bold; margin-right: 3px; font-size: 13px; color:#555;">∠</span>
+            <input type="number" id="trap-angle-bottom" oninput="limitAngle(this)" placeholder="角度" style="width: 65px; text-align: center; padding: 4px; border: 1px solid #ff8c00;">°
+        </div>
+    </div>
+
+    <!-- 功能按钮区域 -->
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button id="trap-btn-calc" onclick="calculateTrap()" class="btn-primary" style="width: auto; padding: 6px 30px; margin: 0;">执行推算</button>
+        
+        <!-- 航向计算功能模块 (初始隐藏) -->
+        <div id="trap-heading-module" style="display: none; align-items: center; gap: 8px; background: #f3f2f1; padding: 6px 12px; border-radius: 4px; border: 1px solid #e1e1e1;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <label style="font-size: 12px; cursor: pointer; margin: 0;"><input type="radio" name="trap-heading-mode" value="cw" checked> 顺时针</label>
+                <label style="font-size: 12px; cursor: pointer; margin: 0;"><input type="radio" name="trap-heading-mode" value="ccw"> 逆时针</label>
+            </div>
+            <div style="width: 1px; height: 16px; background: #ccc; margin: 0 4px;"></div>
+            <div style="display: flex; align-items: center; gap: 3px;">
+                <span style="font-size: 12px;">从</span>
+                <select id="trap-heading-from" style="padding: 1px 2px; border-radius: 2px; font-size: 12px; border: 1px solid #ccc;">
+                    <option value="1" selected>点1</option><option value="2">点2</option><option value="3">点3</option><option value="4" >点4</option>
+                </select>
+                <span style="font-size: 12px;">到</span>
+                <select id="trap-heading-to" style="padding: 1px 2px; border-radius: 2px; font-size: 12px; border: 1px solid #ccc;">
+                    <option value="1" >点1</option><option value="2" selected>点2</option><option value="3">点3</option><option value="4">点4</option>
+                </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2px;">
+                <input type="number" id="trap-heading-input" placeholder="航向" step="0.01" style="width: 55px; padding: 2px 4px; font-size: 12px; border: 1px solid #ff8c00; border-radius: 2px;">
+                <span style="font-size: 12px;">°</span>
+            </div>
+            <button onclick="calculateTrapHeading()" class="btn-primary" style="padding: 3px 12px; font-size: 12px; width: auto; margin: 0; background: #0078D7;">计算航向</button>
+        </div>
+    </div>
+
+    <div id="trap-result" style="margin-top: 15px; font-weight: bold; color: var(--win-blue); font-size: 14px;">等待输入条件...</div>
+</div>

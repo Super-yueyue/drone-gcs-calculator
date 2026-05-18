@@ -1,0 +1,100 @@
+<div id="geodesy" class="tab-pane">
+    <div style="margin-bottom: 20px; color: var(--win-text-muted); font-size: 13px;">
+        💡 提示：输入起点和目标点的经纬度（支持混合格式），系统将自动推算航线距离（米）和起点到目标的航向角（0-360°）。
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 10px;">
+            <span style="font-weight: bold; font-size: 14px;">起点名称:</span>
+            <input type="text" id="geo-name-1" placeholder="如: 1 或 H" maxlength="3" style="width: 80px; padding: 4px; text-align: center; border: 1px solid #0078D7; border-radius: 2px;">
+            <label style="margin-left: 20px; cursor: pointer; font-size: 13px;">
+                <input type="radio" name="geo-format-1" value="dms" checked onchange="toggleGeoFormat(1)"> 度分秒
+            </label>
+            <label style="cursor: pointer; font-size: 13px;">
+                <input type="radio" name="geo-format-1" value="dec" onchange="toggleGeoFormat(1)"> 十进制
+            </label>
+        </div>
+        
+        <div style="background: #f9f9f9; padding: 12px; border-radius: 4px; border: 1px dashed #ccc;">
+            <div id="geo-dms-1">
+                <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 4px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">经度(E):</span>
+                    <input type="number" id="geo-lon1-d" placeholder="度" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(1, 'lon')">°
+                    <input type="number" id="geo-lon1-m" placeholder="分" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(1, 'lon')">′
+                    <input type="number" id="geo-lon1-s" placeholder="秒" style="width: 55px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(1, 'lon')">″
+                    <span style="color: #999; margin-left: 8px;">≈</span>
+                    <input type="text" id="geo-lon1-sync" readonly placeholder="十进制" style="width: 85px; padding: 2px 4px; font-size: 12px; background: transparent; border: none; color: var(--win-blue); font-weight: bold; cursor: text;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">纬度(N):</span>
+                    <input type="number" id="geo-lat1-d" placeholder="度" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(1, 'lat')">°
+                    <input type="number" id="geo-lat1-m" placeholder="分" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(1, 'lat')">′
+                    <input type="number" id="geo-lat1-s" placeholder="秒" style="width: 55px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(1, 'lat')">″
+                    <span style="color: #999; margin-left: 8px;">≈</span>
+                    <input type="text" id="geo-lat1-sync" readonly placeholder="十进制" style="width: 85px; padding: 2px 4px; font-size: 12px; background: transparent; border: none; color: var(--win-blue); font-weight: bold; cursor: text;">
+                </div>
+            </div>
+            <div id="geo-dec-1" style="display: none;">
+                <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 5px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">经度(E):</span>
+                    <input type="number" id="geo-lon1-dec" placeholder="例如: 112.4269" style="width: 140px; padding: 4px;">°
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">纬度(N):</span>
+                    <input type="number" id="geo-lat1-dec" placeholder="例如: 34.1234" style="width: 140px; padding: 4px;">°
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 10px;">
+            <span style="font-weight: bold; font-size: 14px;">目标名称:</span>
+            <input type="text" id="geo-name-2" placeholder="如: 2 或 H" maxlength="3" style="width: 80px; padding: 4px; text-align: center; border: 1px solid #0078D7; border-radius: 2px;">
+            <label style="margin-left: 20px; cursor: pointer; font-size: 13px;">
+                <input type="radio" name="geo-format-2" value="dms" checked onchange="toggleGeoFormat(2)"> 度分秒
+            </label>
+            <label style="cursor: pointer; font-size: 13px;">
+                <input type="radio" name="geo-format-2" value="dec" onchange="toggleGeoFormat(2)"> 十进制
+            </label>
+        </div>
+        
+        <div style="background: #f9f9f9; padding: 12px; border-radius: 4px; border: 1px dashed #ccc;">
+            <div id="geo-dms-2">
+                <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 4px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">经度(E):</span>
+                    <input type="number" id="geo-lon2-d" placeholder="度" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(2, 'lon')">°
+                    <input type="number" id="geo-lon2-m" placeholder="分" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(2, 'lon')">′
+                    <input type="number" id="geo-lon2-s" placeholder="秒" style="width: 55px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(2, 'lon')">″
+                    <span style="color: #999; margin-left: 8px;">≈</span>
+                    <input type="text" id="geo-lon2-sync" readonly placeholder="十进制" style="width: 85px; padding: 2px 4px; font-size: 12px; background: transparent; border: none; color: var(--win-blue); font-weight: bold; cursor: text;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">纬度(N):</span>
+                    <input type="number" id="geo-lat2-d" placeholder="度" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(2, 'lat')">°
+                    <input type="number" id="geo-lat2-m" placeholder="分" style="width: 45px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(2, 'lat')">′
+                    <input type="number" id="geo-lat2-s" placeholder="秒" style="width: 55px; padding: 4px 2px; text-align: center;" oninput="syncDecimal(2, 'lat')">″
+                    <span style="color: #999; margin-left: 8px;">≈</span>
+                    <input type="text" id="geo-lat2-sync" readonly placeholder="十进制" style="width: 85px; padding: 2px 4px; font-size: 12px; background: transparent; border: none; color: var(--win-blue); font-weight: bold; cursor: text;">
+                </div>
+            </div>
+            <div id="geo-dec-2" style="display: none;">
+                <div style="display: flex; align-items: center; margin-bottom: 10px; gap: 5px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">经度(E):</span>
+                    <input type="number" id="geo-lon2-dec" placeholder="例如: 112.4269" style="width: 140px; padding: 4px;">°
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <span style="width: 55px; font-size: 13px; color: #555; font-weight: bold;">纬度(N):</span>
+                    <input type="number" id="geo-lat2-dec" placeholder="例如: 34.1234" style="width: 140px; padding: 4px;">°
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="calculateGeodesy()" class="btn-primary" style="width: auto; padding: 6px 30px;">双经纬度</button>
+    
+    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
+        <label>推算结果</label>
+        <div id="geo-result" style="font-size: 16px; font-weight: bold; color: var(--win-blue); margin-top: 5px; line-height: 1.8; white-space: pre-wrap; user-select: text;">等待输入坐标...</div>
+    </div>
+</div>
