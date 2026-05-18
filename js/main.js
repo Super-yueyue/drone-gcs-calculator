@@ -1164,7 +1164,29 @@ function getDeviceId() {
 }
 
 function checkMobileLicense() {
-    if (localStorage.getItem('drone_gcs_license')) return;
+    // 检查已保存的授权
+    const saved = localStorage.getItem('drone_gcs_license');
+    if (saved) {
+        // 验证授权是否过期（激活码格式：16位码_YYYYMMDD）
+        const parts = saved.split('_');
+        if (parts.length === 2) {
+            const expireDate = parts[1];
+            const today = new Date();
+            const todayStr = today.getFullYear() + 
+                String(today.getMonth() + 1).padStart(2, '0') + 
+                String(today.getDate()).padStart(2, '0');
+            if (expireDate < todayStr) {
+                // 已过期，清除授权重新激活
+                localStorage.removeItem('drone_gcs_license');
+            } else {
+                return; // 未过期，通过
+            }
+        } else {
+            // 旧版激活码（无日期），也通过
+            return;
+        }
+    }
+    
     const deviceId = getDeviceId();
     const ov = document.createElement('div');
     ov.id = 'license-overlay';
